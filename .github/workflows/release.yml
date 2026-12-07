@@ -32,12 +32,6 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="${GITHUB_REF_NAME#v}"
-          {
-            echo "## Release debug"
-            echo '```'
-            gh release list --limit 10 || true
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
             gh release upload "${GITHUB_REF_NAME}" \
               "dist/discord-translator-${VERSION}.zip" --clobber
@@ -52,30 +46,4 @@ jobs:
               --draft=false \
               "dist/discord-translator-${VERSION}.zip"
           fi
-          gh release view "${GITHUB_REF_NAME}" \
-            --json url,name,isDraft,assets >> "$GITHUB_STEP_SUMMARY" || true
-
-      - name: Update repository metadata
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set +e
-          OUTPUT=$(gh repo edit "${GITHUB_REPOSITORY}" \
-            --description "Chrome extension that translates Discord Web chats both ways between the languages you choose (PL ⇄ EN by default)." \
-            --add-topic chrome-extension \
-            --add-topic discord \
-            --add-topic translation \
-            --add-topic translator \
-            --add-topic manifest-v3 \
-            --add-topic polish \
-            --add-topic english \
-            --add-topic slate 2>&1)
-          STATUS=$?
-          {
-            echo "## Repository metadata"
-            echo "exit code: ${STATUS}"
-            echo '```'
-            echo "${OUTPUT}"
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-          exit 0
+          gh release view "${GITHUB_REF_NAME}" --json url -q .url >> "$GITHUB_STEP_SUMMARY"
