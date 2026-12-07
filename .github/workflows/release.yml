@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the tagged commit
+        uses: actions/checkout@v4
+
+      - name: Build the extension ZIP
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          STAGE="discord-translator-${VERSION}"
+          mkdir -p "dist/${STAGE}"
+          cp -a manifest.json src icons _locales README.md README.pl.md "dist/${STAGE}/"
+          cd dist
+          zip -qr "discord-translator-${VERSION}.zip" "${STAGE}"
+          ls -lh
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "Discord Translator ${VERSION}" \
+            --notes-file RELEASE_NOTES.md \
+            "dist/discord-translator-${VERSION}.zip"
