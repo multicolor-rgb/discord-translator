@@ -208,6 +208,7 @@ src/popup.js
 icons/                 ikony rozszerzenia
 README.md              README po angielsku
 README.pl.md           README po polsku
+LICENSE                licencja MIT
 ```
 
 ## Uprawnienia
@@ -222,3 +223,7 @@ README.pl.md           README po polsku
 ## Wersja
 
 Aktualna wersja: **1.1.0**
+
+## Licencja
+
+Projekt udostępniony na [licencji MIT](LICENSE).

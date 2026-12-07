@@ -21,18 +21,26 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           STAGE="discord-translator-${VERSION}"
           mkdir -p "dist/${STAGE}"
-          cp -a manifest.json src icons _locales README.md README.pl.md "dist/${STAGE}/"
+          cp -a manifest.json src icons _locales README.md README.pl.md LICENSE "dist/${STAGE}/"
           cd dist
           zip -qr "discord-translator-${VERSION}.zip" "${STAGE}"
           ls -lh
 
-      - name: Create the GitHub release
+      - name: Create or update the GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           VERSION="${GITHUB_REF_NAME#v}"
-          gh release create "${GITHUB_REF_NAME}" \
-            --title "Discord Translator ${VERSION}" \
-            --notes-file RELEASE_NOTES.md \
-            "dist/discord-translator-${VERSION}.zip"
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" \
+              "dist/discord-translator-${VERSION}.zip" --clobber
+            gh release edit "${GITHUB_REF_NAME}" \
+              --title "Discord Translator ${VERSION}" \
+              --notes-file RELEASE_NOTES.md
+          else
+            gh release create "${GITHUB_REF_NAME}" \
+              --title "Discord Translator ${VERSION}" \
+              --notes-file RELEASE_NOTES.md \
+              "dist/discord-translator-${VERSION}.zip"
+          fi

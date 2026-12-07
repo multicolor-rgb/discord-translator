@@ -61,3 +61,7 @@ languages you choose. Default pair: **Polish ⇄ English**.
 - **Shift+Enter** — new line.
 - **Alt+T** — enable/disable the extension.
 - Messages starting with `/` are Discord commands and are not translated.
+
+## License
+
+Released under the [MIT License](https://github.com/multicolor-rgb/discord-translator/blob/main/LICENSE).
