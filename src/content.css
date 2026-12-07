@@ -1,0 +1,195 @@
+/* Discord Translator — style wstrzykiwane do discord.com */
+
+/* Tłumaczenie pod wiadomością ------------------------------------------------ */
+
+.dpl-translation {
+  --dpl-accent: #5865f2;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 4px 0 2px;
+  padding: 3px 6px 3px 8px;
+  border-left: 2px solid var(--dpl-accent);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--dpl-accent) 9%, transparent);
+  color: var(--text-normal, #dbdee1);
+  font-family: var(--font-primary, "gg sans", "Noto Sans", sans-serif);
+  font-size: 0.9375rem;
+  line-height: 1.375;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.dpl-badge {
+  flex: none;
+  margin-top: 2px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--dpl-accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 14px;
+  cursor: help;
+}
+
+.dpl-text {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.dpl-text--hidden {
+  display: none;
+}
+
+.dpl-hide {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted, #949ba4);
+  font-size: 14px;
+  line-height: 18px;
+  text-align: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease, background-color 120ms ease;
+}
+
+.dpl-translation:hover .dpl-hide,
+.dpl-hide:focus-visible {
+  opacity: 1;
+}
+
+.dpl-hide:hover {
+  background: color-mix(in srgb, var(--text-muted, #949ba4) 20%, transparent);
+  color: var(--text-normal, #dbdee1);
+}
+
+/* Podgląd wysyłanej wiadomości ---------------------------------------------- */
+
+.dpl-preview {
+  position: fixed;
+  z-index: 2147483000;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 16px);
+  padding: 7px 10px;
+  border: 1px solid var(--background-modifier-accent, rgba(255, 255, 255, 0.08));
+  border-radius: 8px;
+  background: var(--background-floating, #111214);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  color: var(--text-normal, #dbdee1);
+  font-family: var(--font-primary, "gg sans", "Noto Sans", sans-serif);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.dpl-preview[hidden] {
+  display: none !important;
+}
+
+.dpl-preview-label {
+  flex: none;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, #3ba55d 22%, transparent);
+  color: #57f287;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.dpl-preview-text {
+  min-width: 0;
+  flex: 1 1 auto;
+  max-height: 110px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dpl-preview-status {
+  flex: none;
+  color: var(--text-muted, #949ba4);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.dpl-preview-status--error {
+  color: var(--text-danger, #f23f43);
+}
+
+.dpl-preview-original {
+  flex: none;
+  margin: 0;
+  padding: 3px 8px;
+  border: 1px solid var(--background-modifier-accent, rgba(255, 255, 255, 0.12));
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted, #949ba4);
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dpl-preview-original:hover {
+  color: var(--text-normal, #dbdee1);
+  background: var(--background-modifier-hover, rgba(255, 255, 255, 0.06));
+}
+
+.dpl-preview-original--active {
+  border-color: #ed4245;
+  color: #ed4245;
+}
+
+/* Toasty --------------------------------------------------------------------- */
+
+.dpl-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  z-index: 2147483001;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--background-floating, #111214);
+  border: 1px solid var(--background-modifier-accent, rgba(255, 255, 255, 0.1));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  color: var(--text-normal, #dbdee1);
+  font-family: var(--font-primary, "gg sans", "Noto Sans", sans-serif);
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: center;
+  transform: translate(-50%, 12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.dpl-toast--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.dpl-toast--error {
+  border-color: rgba(237, 66, 69, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dpl-toast,
+  .dpl-hide {
+    transition: none;
+  }
+}

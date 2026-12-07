@@ -1,0 +1,113 @@
+{
+  "extName": { "message": "Discord Translator" },
+  "extDescription": {
+    "message": "Translates Discord messages between the languages you choose: incoming messages into your language, and your own messages into your conversation partner's language."
+  },
+  "popupTitle": { "message": "Discord Translator — settings" },
+  "popupSubtitle": { "message": "translation between selected languages" },
+  "commandToggleDescription": { "message": "Enable or disable translation on Discord" },
+  "enabledLabel": { "message": "Translation enabled" },
+  "enabledShortcut": { "message": "Shortcut: Alt + T" },
+  "myLanguageLabel": { "message": "My language" },
+  "myLanguageHint": { "message": "incoming messages are translated into it" },
+  "targetLanguageLabel": { "message": "Translate to" },
+  "targetLanguageHint": { "message": "your messages are translated into it" },
+  "incomingDirectionShort": { "message": "Incoming" },
+  "incomingDirection": {
+    "message": "Incoming $TARGET$ → $SOURCE$",
+    "placeholders": {
+      "target": { "content": "$1" },
+      "source": { "content": "$2" }
+    }
+  },
+  "incomingHint": { "message": "translation under the original" },
+  "outgoingDirectionShort": { "message": "Outgoing" },
+  "outgoingDirection": {
+    "message": "Outgoing $SOURCE$ → $TARGET$",
+    "placeholders": {
+      "source": { "content": "$1" },
+      "target": { "content": "$2" }
+    }
+  },
+  "outgoingHint": { "message": "Enter = translation, Alt+Enter = original" },
+  "showPreviewLabel": { "message": "Preview before sending" },
+  "showPreviewHint": { "message": "bar above the message box" },
+  "statusChecking": { "message": "checking…" },
+  "statusNoTabAccess": { "message": "No access to the tab" },
+  "statusNoActiveTab": { "message": "No active tab" },
+  "statusOpenDiscord": { "message": "Open discord.com/app" },
+  "statusActive": { "message": "Active on this tab" },
+  "statusRefresh": { "message": "Refresh the Discord page" },
+  "statusRefreshF5": { "message": "Refresh the Discord page (F5)" },
+  "statsIncoming": { "message": "incoming" },
+  "statsOutgoing": { "message": "outgoing" },
+  "statsFailed": { "message": "errors" },
+  "testSummary": { "message": "Test translation" },
+  "testButtonFallback": { "message": "Translate" },
+  "testTranslateTo": {
+    "message": "Translate to $LANG$",
+    "placeholders": {
+      "lang": { "content": "$1" }
+    }
+  },
+  "testEmpty": { "message": "Enter text to translate." },
+  "testTranslating": { "message": "translating…" },
+  "testError": {
+    "message": "Error: $ERROR$",
+    "placeholders": {
+      "error": { "content": "$1" }
+    }
+  },
+  "unknownError": { "message": "unknown" },
+  "fallbackMyMemory": { "message": "(fallback MyMemory)" },
+  "footerPrivacy": {
+    "message": "Message text is sent to the free Google Translate API. The extension collects no data and sends it nowhere else."
+  },
+  "footerBrowserOnlyPrefix": { "message": "Works only on" },
+  "footerBrowserOnlySuffix": { "message": "in the browser." },
+  "incomingBadgeTitle": {
+    "message": "Automatically translated to $LANG$",
+    "placeholders": {
+      "lang": { "content": "$1" }
+    }
+  },
+  "hideTranslation": { "message": "Hide translation" },
+  "showTranslation": { "message": "Show translation" },
+  "previewSendOriginal": { "message": "send original" },
+  "previewSendOriginalTitle": { "message": "Send without translation (Alt+Enter)" },
+  "previewTranslating": { "message": "translating…" },
+  "previewTranslationTo": {
+    "message": "Translation to $LANG$",
+    "placeholders": {
+      "lang": { "content": "$1" }
+    }
+  },
+  "previewNoTranslation": { "message": "no translation" },
+  "previewTranslationFailed": { "message": "translation failed" },
+  "previewEmptyTranslation": { "message": "empty translation" },
+  "previewReplaceFailed": { "message": "could not replace text" },
+  "toastTranslateFailedRetry": {
+    "message": "Translation failed. Press Enter to try again, or click “send original” above the message box."
+  },
+  "toastTranslateFailedSendOriginal": {
+    "message": "Could not translate the message. Click “send original” above the message box to send without translation."
+  },
+  "toastTranslateFailedEdit": {
+    "message": "Translation failed. Click “send original” above the message box to send without translation, or edit the text."
+  },
+  "toastEditorChanged": {
+    "message": "The message box changed during translation. Press Enter again."
+  },
+  "toastReplaceFailed": {
+    "message": "Could not replace the text in the message box. Click “send original” above the message box to send without translation."
+  },
+  "toastTranslationInField": {
+    "message": "The translation is in the message box. Press Enter to send it."
+  },
+  "toastReverted": {
+    "message": "Discord restored the original text. Click “send original” above the message box to send without translation, or try again."
+  },
+  "toastSendFailed": {
+    "message": "Could not send the message. Press Enter again."
+  }
+}

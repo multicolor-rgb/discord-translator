@@ -1,0 +1,14 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Build artefacts
+*.crx
+*.pem
+*.zip
+dist/
+
+# Node (not used by the extension, but keeps local tooling out of the repo)
+node_modules/

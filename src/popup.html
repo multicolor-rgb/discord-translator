@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Discord Translator</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo" aria-hidden="true">⇄</div>
+      <div>
+        <h1>Discord Translator</h1>
+        <p class="subtitle" data-i18n="popupSubtitle">translation between selected languages</p>
+      </div>
+    </header>
+
+    <main>
+      <label class="switch">
+        <span class="switch-label">
+          <strong data-i18n="enabledLabel">Translation enabled</strong>
+          <small data-i18n="enabledShortcut">Shortcut: Alt + T</small>
+        </span>
+        <input type="checkbox" id="enabled" />
+        <span class="track" aria-hidden="true"></span>
+      </label>
+
+      <div class="langs" id="langs">
+        <label class="lang-row" for="sourceLang">
+          <span class="lang-label">
+            <strong data-i18n="myLanguageLabel">My language</strong>
+            <small data-i18n="myLanguageHint">incoming messages are translated into it</small>
+          </span>
+          <select id="sourceLang"></select>
+        </label>
+        <label class="lang-row" for="targetLang">
+          <span class="lang-label">
+            <strong data-i18n="targetLanguageLabel">Translate to</strong>
+            <small data-i18n="targetLanguageHint">your messages are translated into it</small>
+          </span>
+          <select id="targetLang"></select>
+        </label>
+      </div>
+
+      <div class="group" id="directions">
+        <label class="switch switch--small">
+          <span class="switch-label">
+            <strong id="incomingLabel" data-i18n="incomingDirectionShort">Incoming</strong>
+            <small data-i18n="incomingHint">translation under the original</small>
+          </span>
+          <input type="checkbox" id="incoming" />
+          <span class="track" aria-hidden="true"></span>
+        </label>
+
+        <label class="switch switch--small">
+          <span class="switch-label">
+            <strong id="outgoingLabel" data-i18n="outgoingDirectionShort">Outgoing</strong>
+            <small data-i18n="outgoingHint">Enter = translation, Alt+Enter = original</small>
+          </span>
+          <input type="checkbox" id="outgoing" />
+          <span class="track" aria-hidden="true"></span>
+        </label>
+
+        <label class="switch switch--small">
+          <span class="switch-label">
+            <strong data-i18n="showPreviewLabel">Preview before sending</strong>
+            <small data-i18n="showPreviewHint">bar above the message box</small>
+          </span>
+          <input type="checkbox" id="showPreview" />
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="status" id="status">
+        <span class="dot dot--idle"></span>
+        <span id="statusText" data-i18n="statusChecking">checking…</span>
+      </div>
+
+      <div class="stats" id="stats" hidden>
+        <div><strong id="statIncoming">0</strong><span data-i18n="statsIncoming">incoming</span></div>
+        <div><strong id="statOutgoing">0</strong><span data-i18n="statsOutgoing">outgoing</span></div>
+        <div><strong id="statFailed">0</strong><span data-i18n="statsFailed">errors</span></div>
+      </div>
+
+      <details class="test">
+        <summary data-i18n="testSummary">Test translation</summary>
+        <div class="test-body">
+          <input type="text" id="testInput" spellcheck="false" />
+          <button type="button" id="testButton" data-i18n="testButtonFallback">Translate</button>
+          <output id="testOutput" for="testInput"></output>
+        </div>
+      </details>
+    </main>
+
+    <footer>
+      <p data-i18n="footerPrivacy">
+        Message text is sent to the free Google Translate API. The extension
+        collects no data and sends it nowhere else.
+      </p>
+      <p class="footer-note">
+        <span data-i18n="footerBrowserOnlyPrefix">Works only on</span>
+        <strong>discord.com</strong>
+        <span data-i18n="footerBrowserOnlySuffix">in the browser.</span>
+      </p>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

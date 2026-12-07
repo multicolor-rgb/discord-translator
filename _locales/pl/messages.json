@@ -1,0 +1,113 @@
+{
+  "extName": { "message": "Discord Translator" },
+  "extDescription": {
+    "message": "Tłumaczy wiadomości na Discordzie w wybranych językach: przychodzące na Twój język, a Twoje na język rozmówcy."
+  },
+  "popupTitle": { "message": "Discord Translator — ustawienia" },
+  "popupSubtitle": { "message": "tłumaczenie w wybranych językach" },
+  "commandToggleDescription": { "message": "Włącz/wyłącz tłumaczenie na Discordzie" },
+  "enabledLabel": { "message": "Tłumaczenie włączone" },
+  "enabledShortcut": { "message": "Skrót: Alt + T" },
+  "myLanguageLabel": { "message": "Mój język" },
+  "myLanguageHint": { "message": "na niego tłumaczone są wiadomości przychodzące" },
+  "targetLanguageLabel": { "message": "Tłumacz na" },
+  "targetLanguageHint": { "message": "na ten język tłumaczone są Twoje wiadomości" },
+  "incomingDirectionShort": { "message": "Przychodzące" },
+  "incomingDirection": {
+    "message": "Przychodzące $TARGET$ → $SOURCE$",
+    "placeholders": {
+      "target": { "content": "$1" },
+      "source": { "content": "$2" }
+    }
+  },
+  "incomingHint": { "message": "tłumaczenie pod oryginałem" },
+  "outgoingDirectionShort": { "message": "Wychodzące" },
+  "outgoingDirection": {
+    "message": "Wychodzące $SOURCE$ → $TARGET$",
+    "placeholders": {
+      "source": { "content": "$1" },
+      "target": { "content": "$2" }
+    }
+  },
+  "outgoingHint": { "message": "Enter = tłumaczenie, Alt+Enter = oryginał" },
+  "showPreviewLabel": { "message": "Podgląd przed wysłaniem" },
+  "showPreviewHint": { "message": "pasek nad polem wiadomości" },
+  "statusChecking": { "message": "sprawdzam…" },
+  "statusNoTabAccess": { "message": "Brak dostępu do karty" },
+  "statusNoActiveTab": { "message": "Brak aktywnej karty" },
+  "statusOpenDiscord": { "message": "Otwórz discord.com/app" },
+  "statusActive": { "message": "Aktywne na tej karcie" },
+  "statusRefresh": { "message": "Odśwież stronę Discorda" },
+  "statusRefreshF5": { "message": "Odśwież stronę Discorda (F5)" },
+  "statsIncoming": { "message": "przychodzących" },
+  "statsOutgoing": { "message": "wychodzących" },
+  "statsFailed": { "message": "błędów" },
+  "testSummary": { "message": "Sprawdź tłumaczenie" },
+  "testButtonFallback": { "message": "Tłumacz" },
+  "testTranslateTo": {
+    "message": "Tłumacz na $LANG$",
+    "placeholders": {
+      "lang": { "content": "$1" }
+    }
+  },
+  "testEmpty": { "message": "Wpisz tekst do przetłumaczenia." },
+  "testTranslating": { "message": "tłumaczę…" },
+  "testError": {
+    "message": "Błąd: $ERROR$",
+    "placeholders": {
+      "error": { "content": "$1" }
+    }
+  },
+  "unknownError": { "message": "nieznany" },
+  "fallbackMyMemory": { "message": "(fallback MyMemory)" },
+  "footerPrivacy": {
+    "message": "Tekst wiadomości trafia do darmowego API Google Translate. Rozszerzenie nie zbiera danych i nie wysyła ich nigdzie indziej."
+  },
+  "footerBrowserOnlyPrefix": { "message": "Działa tylko na" },
+  "footerBrowserOnlySuffix": { "message": "w przeglądarce." },
+  "incomingBadgeTitle": {
+    "message": "Automatyczne tłumaczenie na $LANG$",
+    "placeholders": {
+      "lang": { "content": "$1" }
+    }
+  },
+  "hideTranslation": { "message": "Ukryj tłumaczenie" },
+  "showTranslation": { "message": "Pokaż tłumaczenie" },
+  "previewSendOriginal": { "message": "wyślij oryginał" },
+  "previewSendOriginalTitle": { "message": "Wyślij bez tłumaczenia (Alt+Enter)" },
+  "previewTranslating": { "message": "tłumaczę…" },
+  "previewTranslationTo": {
+    "message": "Tłumaczenie na $LANG$",
+    "placeholders": {
+      "lang": { "content": "$1" }
+    }
+  },
+  "previewNoTranslation": { "message": "brak tłumaczenia" },
+  "previewTranslationFailed": { "message": "nie udało się przetłumaczyć" },
+  "previewEmptyTranslation": { "message": "puste tłumaczenie" },
+  "previewReplaceFailed": { "message": "nie udało się podmienić tekstu" },
+  "toastTranslateFailedRetry": {
+    "message": "Nie udało się przetłumaczyć. Naciśnij Enter, aby spróbować ponownie, albo kliknij „wyślij oryginał” nad polem."
+  },
+  "toastTranslateFailedSendOriginal": {
+    "message": "Nie udało się przetłumaczyć wiadomości. Kliknij „wyślij oryginał” nad polem, aby wysłać bez tłumaczenia."
+  },
+  "toastTranslateFailedEdit": {
+    "message": "Nie udało się przetłumaczyć. Kliknij „wyślij oryginał” nad polem, aby wysłać bez tłumaczenia, albo popraw tekst."
+  },
+  "toastEditorChanged": {
+    "message": "Pole zmieniło się w trakcie tłumaczenia. Naciśnij Enter ponownie."
+  },
+  "toastReplaceFailed": {
+    "message": "Nie udało się podmienić tekstu w polu wiadomości. Kliknij „wyślij oryginał” nad polem, aby wysłać bez tłumaczenia."
+  },
+  "toastTranslationInField": {
+    "message": "Tłumaczenie jest w polu wiadomości. Naciśnij Enter, aby je wysłać."
+  },
+  "toastReverted": {
+    "message": "Discord przywrócił oryginalny tekst. Kliknij „wyślij oryginał” nad polem, aby wysłać bez tłumaczenia, albo spróbuj ponownie."
+  },
+  "toastSendFailed": {
+    "message": "Nie udało się wysłać wiadomości. Naciśnij Enter ponownie."
+  }
+}
